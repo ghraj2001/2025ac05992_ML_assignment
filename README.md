@@ -108,7 +108,7 @@ exact numbers, or check `model_metrics.csv` if included in your repo.)*
 Open the BITS Virtual Lab terminal, clone/upload this project folder, then run:
 
 ```bash
-cd ML_Assignment_2
+cd 2025ac05992
 python -m pip install -r requirements.txt
 streamlit run app.py
 ```
