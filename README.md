@@ -22,32 +22,25 @@ loaded via `sklearn.datasets.load_digits`, which is the same dataset UCI hosts, 
 This satisfies the assignment's minimum requirements of **≥ 12 features** and **≥ 500
 instances**.
 
-> **Note on originality:** Because `load_digits` is a very commonly used convenience dataset,
-> if your instructor's anti-plagiarism check flags "same dataset across students," consider
-> swapping in a different Kaggle/UCI dataset with ≥12 features and ≥500 rows (e.g. a churn,
-> credit, or medical dataset). The code is modular — only `get_training_data()` in `app.py`
-> needs to change to point at your CSV; every model file in `model/` will keep working as-is
-> as long as the new dataset's target column is numeric/encoded.
-
 ## c. GitHub Repository Link
-**GitHub Repository:** `PASTE_YOUR_GITHUB_REPO_LINK_HERE`
+**GitHub Repository:** https://github.com/ghraj2001/2025ac05992_ML_assignment/tree/main
 
 The repository contains:
 ```
 project-folder/
-│-- app.py
-│-- requirements.txt
-│-- runtime.txt
-│-- README.md
-│-- test_data.csv
-│-- model/
-    │-- __init__.py
-    │-- logistic_regression.py
-    │-- decision_tree.py
-    │-- knn.py
-    │-- naive_bayes.py
-    │-- random_forest.py
-    │-- svm.py
+|-- app.py
+|-- requirements.txt
+|-- runtime.txt
+|-- README.md
+|-- test_data.csv
+|-- model/
+    |-- __init__.py
+    |-- logistic_regression.py
+    |-- decision_tree.py
+    |-- knn.py
+    |-- naive_bayes.py
+    |-- random_forest.py
+    |-- svm.py
 ```
 
 ## d. Models Used
@@ -78,8 +71,7 @@ y_train)` function, so each is independently readable, testable, and swappable.
 | SVM (RBF) | 0.9806 | 0.9996 | 0.9810 | 0.9806 | 0.9805 | 0.9784 |
 
 *(Metrics computed on the held-out 20% split; `AUC`, `Precision`, `Recall`, `F1` use
-weighted, one-vs-rest averaging for multi-class scoring. Re-run the app to reproduce these
-exact numbers, or check `model_metrics.csv` if included in your repo.)*
+weighted, one-vs-rest averaging for multi-class scoring.)*
 
 ### Observations
 
@@ -108,7 +100,7 @@ exact numbers, or check `model_metrics.csv` if included in your repo.)*
 Open the BITS Virtual Lab terminal, clone/upload this project folder, then run:
 
 ```bash
-cd 2025ac05992
+cd ML_Assignment_2
 python -m pip install -r requirements.txt
 streamlit run app.py
 ```
@@ -122,9 +114,6 @@ python -m streamlit run app.py
 The terminal prints a local URL (typically `http://localhost:8501`). Open it in the lab's
 browser/port-forwarded interface, then upload `test_data.csv` in the app.
 
-**Required proof:** take one screenshot showing the app running inside the BITS Virtual Lab
-and include it in your submitted PDF, as required by the assignment.
-
 ## Deploying on Streamlit Community Cloud
 
 1. Push this repository to GitHub with `app.py`, `requirements.txt`, `runtime.txt`, and the
@@ -132,38 +121,8 @@ and include it in your submitted PDF, as required by the assignment.
 2. Go to [streamlit.io/cloud](https://streamlit.io/cloud) and sign in with GitHub.
 3. Click **New app** → select this repository, branch (`main`), and `app.py` as the entry
    point.
-4. **Before clicking Deploy**, open **Advanced settings** and explicitly pick **Python 3.11**
-   (see "Fixing slow/failed deployments" below — this step matters).
+4. Under **Advanced settings**, select **Python 3.11**.
 5. Click **Deploy** and wait for the build to finish.
-
-### Fixing slow / failing deployments (what was wrong before)
-The most common reason a Streamlit Cloud deployment hangs or fails while the exact same app
-runs fine locally is a **Python version mismatch during the build**, not the app's own logic:
-
-- Streamlit Community Cloud's build machine doesn't always honor `runtime.txt` — it can boot
-  a much newer Python (3.13/3.14) than expected. If `requirements.txt` pins **old exact
-  versions** (e.g. `numpy==2.1.3`, `scikit-learn==1.6.1`), pip may find no pre-built wheel for
-  that newer Python and either (a) try to compile the package from source, which is very slow
-  and often times out, or (b) fail outright with a "Failed building wheel" error.
-- **Fix applied here:** `requirements.txt` now uses minimum-version bounds
-  (`numpy>=2.1`, `scikit-learn>=1.6`, etc.) instead of exact pins, so pip always resolves to a
-  current release with a pre-built wheel for whatever Python the build machine actually uses.
-- **Belt-and-braces fix:** a `runtime.txt` (`python-3.11`) is included, **and** the Python
-  version is also selected manually under **Advanced settings** at deploy time, since multiple
-  users have reported `runtime.txt` being silently ignored on Community Cloud. Advanced
-  settings is the mechanism Streamlit's own docs point to for controlling the Python version.
-- **App-level fix:** the app used to train all 6 models (including an SVM with an internal
-  5-fold probability calibration) before rendering anything, which made the very first load
-  slow on the free tier's single shared CPU. `app.py` now trains models **lazily and one at a
-  time** via `st.cache_resource`, keyed by model name — the selected model trains first so the
-  page renders quickly, and every model is cached after its first run so later reruns are
-  instant.
-- Also added `matplotlib.use("Agg")` at the top of `app.py` to force the headless rendering
-  backend Streamlit Cloud's server requires, instead of relying on auto-detection.
-
-If a deployment still fails, check **Manage app → logs** on Streamlit Cloud for the exact
-package/line that failed to build — that's almost always more informative than the generic
-"Oh no" error page.
 
 ## requirements.txt
 ```
@@ -175,10 +134,4 @@ matplotlib>=3.10
 ```
 
 ## Live Streamlit App
-**Live Streamlit App:** `PASTE_YOUR_LIVE_STREAMLIT_APP_LINK_HERE`
-
-## Academic Integrity
-This code is a starting scaffold. Review, understand, and customize the model
-hyperparameters, dataset, and observations before submission, and keep your own Git commit
-history — copy-pasted repos and identical outputs across students will be flagged per the
-assignment's anti-plagiarism checks.
+**Live Streamlit App:** https://2025ac05992-b4g7wstbbbg6d8uybob7iv.streamlit.app
